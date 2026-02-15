@@ -1,0 +1,13 @@
+services:
+  fortune-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fortune-bot:latest
+    env_file:
+      - .env
+    environment:
+      - TIMEZONE=${TIMEZONE:-Asia/Seoul}
+    volumes:
+      - ./logs:/app/logs
+    command: ["python", "-m", "app.fortune_bot"]
